@@ -1,0 +1,808 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitUnity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <section class="screen active landing" data-screen="landing">
+      <div class="landing-photo"></div>
+      <div class="brand-card">
+        <img class="logo-image" src="assets/fitunity-logo.png" alt="FitUnity">
+        <button class="landing-btn" data-go="signup">Sign up</button>
+        <button class="landing-btn alt" data-go="login">Log in</button>
+      </div>
+    </section>
+
+    <section class="screen auth-screen signup-screen" data-screen="signup">
+      <div class="signup-artboard">
+        <div class="signup-head">
+          <button class="back-btn" data-go="landing" aria-label="Back"></button>
+          <h2>Create Your<br>Account</h2>
+          <p>Let's Start!</p>
+        </div>
+        <form class="signup-form">
+          <div class="name-grid">
+            <label>First Name<input type="text" value="Hello"></label>
+            <label>Last Name<input type="text" value="User"></label>
+          </div>
+          <label>Mobile Number<input type="tel" value="+62 888 8888 8888"></label>
+          <label>Email<input type="email" value="hellogemini@gmail.com"></label>
+          <label>Password
+            <span class="password-field">
+              <input type="password" value="password123">
+              <button type="button" aria-label="Show password"></button>
+            </span>
+          </label>
+          <p class="terms-text">By continuing, you agree to<br><a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
+          <button type="button" class="signup-submit" data-go="profile-setup">Sign up</button>
+          <div class="divider"><span>Or sign up with</span></div>
+          <div class="signup-social">
+            <img src="assets/google.png" alt="Google">
+            <img src="assets/fb.png" alt="Facebook">
+          </div>
+          <p class="login-link">Already have an account? <button type="button" data-go="login">Log In</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen auth-screen login-screen" data-screen="login">
+      <div class="login-artboard">
+        <div class="login-head">
+          <button class="back-btn" data-go="landing" aria-label="Back"></button>
+          <h2>Welcome Back,<br>User</h2>
+        </div>
+        <form class="login-form">
+          <label>Email or Mobile Number<input type="email" value="hellogemini@gmail.com"></label>
+          <label>Password
+            <span class="password-field">
+              <input type="password" value="password123">
+              <button type="button" aria-label="Show password"></button>
+            </span>
+          </label>
+          <button class="forgot-link" type="button" data-go="forgot">Forgot Password?</button>
+          <button type="button" class="login-submit" data-go="home">Log in</button>
+          <div class="divider"><span>Or log in with</span></div>
+          <div class="signup-social">
+            <img src="assets/google.png" alt="Google">
+            <img src="assets/fb.png" alt="Facebook">
+          </div>
+          <p class="login-link">Don't have an account? <button type="button" data-go="signup">Sign up</button></p>
+          <p class="login-quote">If you can't fly, run. If you can't run, walk. If you can't<br>walk, crawl. But by all means, keep moving.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen auth-screen forgot-screen" data-screen="forgot">
+      <div class="forgot-artboard">
+        <div class="forgot-head">
+          <button class="back-btn" data-go="login" aria-label="Back"></button>
+          <h2>Forgot<br>Password</h2>
+        </div>
+        <form class="forgot-form">
+          <div class="forgot-panel">
+            <label>Enter your email address<input type="email" value="hellogemini@gmail.com"></label>
+          </div>
+          <button type="button" class="forgot-submit" data-go="verification">Continue</button>
+          <p>Check your email to see the verification code!</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen auth-screen verify-screen" data-screen="verification">
+      <div class="verify-artboard">
+        <div class="verify-head">
+          <button class="back-btn" data-go="forgot" aria-label="Back"></button>
+          <h2>Verify Code</h2>
+        </div>
+        <form class="verify-form">
+          <div class="verify-panel">
+            <label>Enter your code</label>
+            <div class="verify-otp">
+              <input value="1" aria-label="Code digit 1">
+              <input value="2" aria-label="Code digit 2">
+              <input value="3" aria-label="Code digit 3">
+              <input value="4" aria-label="Code digit 4">
+              <input value="5" aria-label="Code digit 5">
+            </div>
+          </div>
+          <button type="button" class="verify-submit" data-go="password">Continue</button>
+          <p>Didn't get your code? <button type="button">Resend</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen auth-screen set-password-screen" data-screen="password">
+      <div class="set-password-artboard">
+        <div class="set-password-head">
+          <button class="back-btn" data-go="verification" aria-label="Back"></button>
+          <h2>Set Your<br>Password</h2>
+        </div>
+        <form class="set-password-form">
+          <label>Password
+            <span class="password-field">
+              <input type="password" value="password123">
+              <button type="button" aria-label="Show password"></button>
+            </span>
+          </label>
+          <label>Confirm Password
+            <span class="password-field">
+              <input type="password" value="password123">
+              <button type="button" aria-label="Show password"></button>
+            </span>
+          </label>
+          <button type="button" class="set-password-submit" data-go="login">Confirm</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen setup-screen profile-setup-screen" data-screen="profile-setup">
+      <div class="profile-setup-artboard">
+        <div class="profile-setup-head">
+          <button class="back-btn" data-go="signup" aria-label="Back"></button>
+          <h2>Set Up Your<br>Profile</h2>
+        </div>
+        <form class="profile-setup-form">
+          <h3>Before we begin, let's set up your profile!</h3>
+          <label>Username
+            <span class="username-field">
+              <input type="text" value="Fabian">
+              <small>6/20</small>
+            </span>
+          </label>
+          <fieldset class="dob-fieldset">
+            <legend>Date of Birth</legend>
+            <div class="dob-grid">
+              <label>Month<input type="text" value="1"></label>
+              <label>Day<input type="text" value="11"></label>
+              <label>Year<input type="text" value="1999"></label>
+            </div>
+            <p>This can't be changed later.</p>
+          </fieldset>
+          <fieldset class="profile-gender">
+            <legend>Gender</legend>
+            <div class="profile-gender-row">
+              <label>
+                <input type="radio" name="gender" value="male" checked>
+                <span class="gender-icon"><img src="assets/gender-male-icon.png" alt=""></span>
+                <em>Male</em>
+              </label>
+              <label>
+                <input type="radio" name="gender" value="female">
+                <span class="gender-icon"><img src="assets/gender-female-icon.png" alt=""></span>
+                <em>Female</em>
+              </label>
+            </div>
+          </fieldset>
+          <button type="button" class="profile-setup-submit" data-go="weight-setup">Confirm</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen setup-screen weight-setup-screen" data-screen="weight-setup">
+      <div class="weight-setup-artboard">
+        <div class="weight-setup-head">
+          <button class="back-btn" data-go="profile-setup" aria-label="Back"></button>
+          <h2>Set Up Your<br>Profile</h2>
+        </div>
+        <div class="weight-setup-content">
+          <h3>What's Your Weight?</h3>
+          <div class="weight-picker" aria-label="Weight picker">
+            <div class="picker-arrow down"></div>
+            <div class="weight-numbers"><span data-weight-offset="-2">65</span><span data-weight-offset="-1">66</span><strong data-weight-offset="0">67</strong><span data-weight-offset="1">68</span><span data-weight-offset="2">69</span></div>
+            <div class="weight-ruler">
+              <input class="weight-range" type="range" min="30" max="150" value="67" aria-label="Choose weight">
+            </div>
+            <div class="picker-arrow up"></div>
+          </div>
+          <button class="weight-submit" data-go="height-setup">Confirm</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen setup-screen height-setup-screen" data-screen="height-setup">
+      <div class="height-setup-artboard">
+        <div class="height-setup-head">
+          <button class="back-btn" data-go="weight-setup" aria-label="Back"></button>
+          <h2>Set Up Your<br>Profile</h2>
+        </div>
+        <div class="height-setup-content">
+          <h3>What's Your Height?</h3>
+          <div class="height-scale-picker" aria-label="Height picker">
+            <div class="height-row faded"><span class="height-ticks"></span><span data-height-offset="-2">172</span></div>
+            <div class="height-row"><span class="height-ticks"></span><span data-height-offset="-1">173</span></div>
+            <div class="height-row selected">
+              <div class="side-arrow left"></div>
+              <span class="height-ticks"></span>
+              <strong data-height-offset="0">174</strong>
+              <div class="side-arrow right"></div>
+            </div>
+            <div class="height-row"><span class="height-ticks"></span><span data-height-offset="1">175</span></div>
+            <div class="height-row faded"><span class="height-ticks"></span><span data-height-offset="2">176</span></div>
+            <input class="height-range" type="range" min="120" max="220" value="174" aria-label="Choose height">
+          </div>
+          <button class="height-submit" data-go="home">Confirm</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen home-screen" data-screen="home">
+      <div class="home-wave"></div>
+      <header class="home-topbar">
+        <div>
+          <h2>Hi, User!</h2>
+          <p>Let's crush your goals today!</p>
+        </div>
+        <div class="home-actions">
+          <button class="home-icon coin" data-go="subscription" type="button" aria-label="Subscription">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l3 3 2-5 2 5 3-3-1 8H8L7 8Z"/><path d="M8 18h8"/></svg>
+          </button>
+          <button class="home-icon" data-go="notification" type="button" aria-label="Notification">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16H6c1.2-1.2 1.8-2.9 1.8-5.1A4.2 4.2 0 0 1 12 6a4.2 4.2 0 0 1 4.2 4.9c0 2.2.6 3.9 1.8 5.1Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="home-stats">
+        <article class="level-card">
+          <h3>Level 6</h3>
+          <p>Healthy Starter</p>
+          <div class="level-progress"><span></span></div>
+          <small>40/100 XP</small>
+        </article>
+        <article class="streak-card">
+          <h3>8</h3>
+          <p>Day Streak</p>
+          <img class="streak-fire-icon" src="assets/fire-icon.png" alt="" aria-hidden="true">
+        </article>
+      </section>
+
+      <section class="today-challenge-card">
+        <div class="section-line"><h3>Today's Challenge</h3><span>2 h 10 m</span></div>
+        <div class="challenge-body">
+          <img class="challenge-icon-image" src="assets/today-challenge-icon.png" alt="">
+          <div>
+            <strong>Complete 10 Squats</strong>
+            <p>Do 10 squats to earn your reward!</p>
+            <div class="challenge-progress-row">
+              <small>0/10</small>
+              <div class="challenge-progress"><span></span></div>
+              <small>+30 XP</small>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-go="challenge">Start Challenge</button>
+      </section>
+
+      <section class="weekly-card">
+        <div>
+          <h2>Weekly <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4"/></svg><br>Challenge</h2>
+          <p>Stronger together, one challenge at a time.</p>
+          <button type="button" data-go="challenge">Explore Challenge</button>
+        </div>
+      </section>
+
+      <section class="progress-week">
+        <h3><span>☊</span> Your Progress This Week</h3>
+        <div class="progress-grid">
+          <article><img class="progress-icon workout" src="assets/progress-workout-icon.png" alt="" aria-hidden="true"><strong>3</strong><small>Workouts<br>Completed</small></article>
+          <article><img class="progress-icon score" src="assets/progress-score-icon.png" alt="" aria-hidden="true"><strong>80</strong><small>XP<br>Earned</small></article>
+          <article><img class="progress-icon challenge" src="assets/progress-challenge-icon.png" alt="" aria-hidden="true"><strong>2</strong><small>Challenges<br>Completed</small></article>
+        </div>
+      </section>
+
+      <section class="recommend-list">
+        <div class="recommend-head"><h3>★ Workout Recommendation</h3><button type="button">See more</button></div>
+        <div class="recommend-row"><span>Basic push up</span><b>Beginner</b><button>▶</button></div>
+        <div class="recommend-row"><span>Basic sit up</span><b>Beginner</b><button>▶</button></div>
+        <div class="recommend-row"><span>Squat jump</span><b>Beginner</b><button>▶</button></div>
+      </section>
+
+      <section class="daily-reminder">
+        <img class="reminder-icon-image" src="assets/daily-reminder-icon.png" alt="" aria-hidden="true">
+        <div><strong>Daily Reminder</strong><p>A quick sip won't hurt.<br>Drink water before your body complains.</p></div>
+      </section>
+
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen challenge-screen" data-screen="challenge">
+      <div class="challenge-wave" aria-hidden="true"></div>
+      <section class="challenge-level">
+        <div>
+          <h3>Level 6</h3>
+          <p>Healthy Starter</p>
+          <div class="challenge-level-progress"><span></span></div>
+        </div>
+        <div class="challenge-avatar" aria-hidden="true"></div>
+        <small>40/100 XP</small>
+      </section>
+      <h2 class="challenge-title">Challenges</h2>
+      <div class="challenge-tabs">
+        <button class="active" type="button" data-challenge-tab="daily">Daily</button>
+        <button type="button" data-challenge-tab="weekly">Weekly</button>
+      </div>
+
+      <div class="challenge-pane active" data-challenge-pane="daily">
+        <section class="today-challenge-card challenge-daily-home-card">
+          <div class="section-line"><h3>Today's Challenge</h3><span>21 h 10 m</span></div>
+          <div class="challenge-body">
+            <img class="challenge-icon-image" src="assets/today-challenge-icon.png" alt="">
+            <div>
+              <strong>Complete 10 Squats</strong>
+              <p>Do 10 squats to earn your reward!</p>
+              <div class="challenge-progress-row"><small>0/10</small><div class="challenge-progress"><span></span></div><small>+30 XP</small></div>
+            </div>
+          </div>
+          <button type="button">Start Challenge!</button>
+        </section>
+
+        <section class="daily-challenge-card accent-dark">
+          <div class="daily-card-head"><h3>Today's Challenge</h3><span>21 h 10 m</span></div>
+          <div class="daily-card-body">
+            <img class="daily-card-icon meditation-logo" src="assets/meditation-icon.png" alt="">
+            <div>
+              <strong>Meditate for 15 minutes</strong>
+              <p>Meditate for 5 minutes to earn your reward!</p>
+              <div class="daily-progress-row"><small>0/5</small><div class="daily-progress"><span></span></div><small>+30 XP</small></div>
+            </div>
+          </div>
+          <button type="button">Start Challenge!</button>
+        </section>
+      </div>
+
+      <div class="challenge-pane" data-challenge-pane="weekly">
+        <section class="daily-challenge-card weekly-card-ui accent-blue">
+          <div class="daily-card-head"><h3>Weekly's Challenge</h3><span>6d 21 h 10 m</span></div>
+          <div class="daily-card-body">
+            <img class="daily-card-icon weekly-daily-logo" src="assets/today-challenge-icon.png" alt="">
+            <div>
+              <strong>Finish 10 Daily Challenges!</strong>
+              <p>Do 10 daily challenges this week!</p>
+              <div class="daily-progress-row"><small>0/10</small><div class="daily-progress"><span></span></div><small>+100 XP</small></div>
+            </div>
+          </div>
+          <button type="button">Start Challenge!</button>
+        </section>
+
+        <section class="daily-challenge-card weekly-card-ui accent-dark">
+          <div class="daily-card-head"><h3>Weekly's Challenge</h3><span>6d 21 h 10 m</span></div>
+          <div class="daily-card-body">
+            <img class="daily-card-icon walk-logo" src="assets/walk-icon.png" alt="">
+            <div>
+              <strong>Walk 20.000 Steps!</strong>
+              <p>Walk 20.000 steps to earn your reward!</p>
+              <div class="daily-progress-row"><small>0/20</small><div class="daily-progress"><span></span></div><small>+150 XP</small></div>
+            </div>
+          </div>
+          <button type="button">Start Challenge!</button>
+        </section>
+      </div>
+
+      <section class="daily-leaderboard">
+        <h3><span aria-hidden="true">♔</span> Leaderboard</h3>
+        <div class="daily-rank"><b>1</b><span>Dexter</span></div>
+        <div class="daily-rank"><b>2</b><span>Gerald</span></div>
+        <div class="daily-rank"><b>3</b><span>Matthew</span></div>
+        <div class="daily-rank"><b>4</b><span>Ryan</span></div>
+      </section>
+      <button class="daily-more" type="button">See more</button>
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen workout-screen" data-screen="workout">
+      <header class="workout-head">
+        <div>
+          <h2>Workout</h2>
+          <p>Train your body. Level up your life.</p>
+        </div>
+        <div class="workout-actions">
+          <button class="home-icon coin" data-go="subscription" type="button" aria-label="Subscription">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l3 3 2-5 2 5 3-3-1 8H8L7 8Z"/><path d="M8 18h8"/></svg>
+          </button>
+          <button class="home-icon" data-go="notification" type="button" aria-label="Notification">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16H6c1.2-1.2 1.8-2.9 1.8-5.1A4.2 4.2 0 0 1 12 6a4.2 4.2 0 0 1 4.2 4.9c0 2.2.6 3.9 1.8 5.1Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="workout-plan">
+        <h3><span aria-hidden="true"></span> Today's Plan</h3>
+        <p>3 Workouts (~15-30 mins)</p>
+        <article class="workout-plan-row">
+          <img class="exercise-image push-up" src="assets/workout-pushup.png" alt="">
+          <div><strong>Push Up</strong><em>Upper Body, Beginner</em><small>◷ 5-10 mins <b>+30 XP</b></small></div>
+          <button type="button">▶ Start</button>
+        </article>
+        <article class="workout-plan-row">
+          <img class="exercise-image sit-up" src="assets/workout-situp.png" alt="">
+          <div><strong>Sit Up</strong><em>Core, Beginner</em><small>◷ 5-10 mins <b>+30 XP</b></small></div>
+          <button type="button">▶ Start</button>
+        </article>
+        <article class="workout-plan-row">
+          <img class="exercise-image squat" src="assets/workout-squat.png" alt="">
+          <div><strong>Squat</strong><em>Lower Body, Beginner</em><small>◷ 5-10 mins <b>+30 XP</b></small></div>
+          <button type="button">▶ Start</button>
+        </article>
+        <div class="workout-bonus"><img src="assets/fire-icon.png" alt="" aria-hidden="true"> Complete all workouts to get <strong>+80 bonus</strong> XP!</div>
+      </section>
+
+      <section class="workout-category beginner">
+        <img class="category-badge-image" src="assets/workout-beginner-badge.png" alt="">
+        <div>
+          <h3>Beginner Workouts</h3>
+          <p>Start your fitness journey!</p>
+          <b>12 Workouts</b>
+        </div>
+        <button type="button">Explore ></button>
+      </section>
+
+      <section class="workout-category intermediate">
+        <img class="category-badge-image" src="assets/workout-intermediate-badge.png" alt="">
+        <div>
+          <h3>Intermediate Workouts</h3>
+          <p>Build muscle and endurance!</p>
+          <b>16 Workouts</b>
+        </div>
+        <button type="button">Explore ></button>
+      </section>
+
+      <section class="workout-category advanced">
+        <img class="category-badge-image" src="assets/workout-advanced-badge.png" alt="">
+        <div>
+          <h3>Advanced Workouts</h3>
+          <p>Challenge your limits!</p>
+          <b>14 Workouts</b>
+        </div>
+        <button type="button">Explore ></button>
+      </section>
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen market-screen" data-screen="store">
+      <header class="market-head">
+        <div>
+          <h2>Market Store</h2>
+          <p>Spend your coins and unlock awesome rewards!</p>
+        </div>
+        <div class="coin-pill"><span aria-hidden="true">★</span><strong>0</strong></div>
+      </header>
+
+      <section class="market-section">
+        <h3>Boosts</h3>
+        <div class="market-grid boosts">
+          <article class="market-item"><span class="market-icon xp-boost" aria-hidden="true"></span><strong>XP Boost (1 Day)</strong><small><em></em>200</small></article>
+          <article class="market-item"><img class="market-icon fire-boost" src="assets/fire-icon.png" alt=""><strong>Streak Shield</strong><small><em></em>400</small></article>
+          <article class="market-item"><img class="market-icon reroll-boost-image" src="assets/market-reroll-icon.png" alt=""><strong>Daily Challenge Reroll</strong><small><em></em>500</small></article>
+        </div>
+      </section>
+
+      <section class="market-section">
+        <h3>Avatar Frames</h3>
+        <div class="market-grid frames">
+          <article class="market-item"><span class="frame-icon starter" aria-hidden="true"></span><strong>Starter Frame</strong><small><em></em>200</small></article>
+          <article class="market-item"><span class="frame-icon earth" aria-hidden="true"></span><strong>Earth Frame</strong><small><em></em>500</small></article>
+          <article class="market-item"><span class="frame-icon flame" aria-hidden="true"></span><strong>Flame Frame</strong><small>Subscription-Only</small></article>
+          <article class="market-item"><span class="frame-icon legend" aria-hidden="true"></span><strong>Legend Frame</strong><small>Premium-Only</small></article>
+        </div>
+      </section>
+
+      <section class="market-section">
+        <h3>Discounts</h3>
+        <div class="market-grid discounts">
+          <article class="market-item"><span class="discount-icon whey" aria-hidden="true"></span><strong>10% Whey Discount</strong><small><em></em>2500</small></article>
+          <article class="market-item"><span class="discount-icon creatine" aria-hidden="true"></span><strong>10% Crea Discount</strong><small><em></em>3000</small></article>
+        </div>
+      </section>
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen profile-screen" data-screen="profile">
+      <header class="profile-dashboard-head">
+        <img class="profile-avatar-large" src="assets/profile-avatar-icon.png" alt="">
+        <div class="profile-intro">
+          <h2>Hi, User!</h2>
+          <p>Healthy Starter</p>
+          <span>Level 6</span>
+          <div class="profile-progress"><i></i></div>
+          <small>40/100 XP</small>
+        </div>
+        <div class="profile-actions">
+          <button class="home-icon coin" data-go="subscription" type="button" aria-label="Subscription">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l3 3 2-5 2 5 3-3-1 8H8L7 8Z"/><path d="M8 18h8"/></svg>
+          </button>
+          <button class="home-icon" data-go="notification" type="button" aria-label="Notification">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16H6c1.2-1.2 1.8-2.9 1.8-5.1A4.2 4.2 0 0 1 12 6a4.2 4.2 0 0 1 4.2 4.9c0 2.2.6 3.9 1.8 5.1Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="profile-stats-card">
+        <article><span class="stat-icon"><img src="assets/progress-workout-icon.png" alt=""></span><strong>24</strong><small>Workouts<br>Completed</small></article>
+        <article><span class="stat-icon"><img src="assets/progress-score-icon.png" alt=""></span><strong>540</strong><small>Total XP<br>Earned</small></article>
+        <article><span class="stat-icon"><img src="assets/progress-challenge-icon.png" alt=""></span><strong>12</strong><small>Challenges<br>Completed</small></article>
+        <article><span class="stat-icon"><img src="assets/fire-icon.png" alt=""></span><strong>7</strong><small>Longest<br>Streak (days)</small></article>
+      </section>
+
+      <section class="activity-card">
+        <div><h3>Your Activity This Week</h3><button type="button">Workouts⌄</button></div>
+        <div class="activity-chart">
+          <span>3</span><span>2</span><span>1</span><span>0</span>
+          <i class="bar mon"></i><i class="bar wed"></i>
+          <b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b><b>Sun</b>
+        </div>
+      </section>
+
+      <section class="achievements-section">
+        <div class="achievement-head"><h3>Achievements</h3><button type="button">View All ></button></div>
+        <div class="achievement-grid">
+          <article><span class="achievement-badge flex"></span><small>First Workout</small></article>
+          <article><span class="achievement-badge star"></span><small>Challenge<br>Completer</small></article>
+          <article><span class="achievement-badge flame"></span><small>Consistency<br>Starter</small></article>
+          <article><span class="achievement-badge calendar">7</span><small>7 Day Streak</small></article>
+        </div>
+      </section>
+
+      <section class="profile-menu">
+        <button type="button" data-go="profile-edit"><span class="menu-icon user"></span>Edit Profile</button>
+        <button type="button" data-go="settings"><span class="menu-icon gear"></span>Settings</button>
+        <button type="button"><span class="menu-icon help"></span>Help & Support</button>
+      </section>
+      <button class="logout-btn" type="button"><span></span>Logout</button>
+      <p class="profile-quote">The only bad workout is the one that didn’t happen.</p>
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen settings-screen" data-screen="settings">
+      <header class="settings-head">
+        <button class="back-btn" data-go="profile" aria-label="Back"></button>
+        <h2>Settings</h2>
+      </header>
+
+      <section class="settings-group">
+        <h3>Account</h3>
+        <div class="settings-list">
+          <button type="button" data-go="profile-edit"><span class="menu-icon user"></span>Edit Profile</button>
+          <button type="button" data-go="change-password"><span class="menu-icon gear"></span>Change Password</button>
+          <button type="button"><span class="settings-icon shield"></span>Privacy</button>
+        </div>
+      </section>
+
+      <section class="settings-group app">
+        <h3>App</h3>
+        <div class="settings-list">
+          <button type="button"><span class="menu-icon help"></span>About FitUnity</button>
+          <button type="button"><span class="settings-icon terms"></span>Terms & Conditions</button>
+          <button type="button"><span class="menu-icon help"></span>Help & Support</button>
+        </div>
+      </section>
+
+      <button class="logout-btn settings-logout" type="button"><span></span>Logout</button>
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen notification-screen" data-screen="notification">
+      <header class="notification-head">
+        <button class="back-btn" data-go="home" aria-label="Back"></button>
+        <h2>Notification</h2>
+      </header>
+      <div class="notification-toolbar">
+        <button type="button" data-mark-read>Mark All as Read</button>
+      </div>
+      <div class="notice-list"></div>
+    </section>
+
+    <section class="screen subscription-screen" data-screen="subscription">
+      <header class="subscription-head">
+        <button class="back-btn" data-go="home" aria-label="Back"></button>
+        <h2>Subscription</h2>
+      </header>
+      <section class="subscription-content">
+        <h3>See our plan</h3>
+        <article class="plan-card plan-free">
+          <div class="plan-title">
+            <span class="plan-crown" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8l4 3 4-7 4 7 4-3-2 10H6L4 8Z"/><path d="M6 21h12"/></svg>
+            </span>
+            <h4>Free</h4>
+          </div>
+          <ul>
+            <li>Limited workout tutorial</li>
+            <li>Limited challenge</li>
+            <li>Basic XP</li>
+            <li>Basic avatar</li>
+          </ul>
+        </article>
+        <article class="plan-card plan-basic">
+          <div class="plan-title">
+            <span class="plan-crown" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8l4 3 4-7 4 7 4-3-2 10H6L4 8Z"/><path d="M6 21h12"/></svg>
+            </span>
+            <h4>Basic</h4>
+            <strong>18.000/Month</strong>
+          </div>
+          <ul>
+            <li>Extended workout tutorial</li>
+            <li>XP boost</li>
+            <li>Extended challenge</li>
+            <li>Special avatar & badge</li>
+          </ul>
+          <button type="button">Buy now</button>
+        </article>
+        <article class="plan-card plan-premium">
+          <div class="plan-title">
+            <span class="plan-crown" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8l4 3 4-7 4 7 4-3-2 10H6L4 8Z"/><path d="M6 21h12"/></svg>
+            </span>
+            <h4>Premium</h4>
+            <strong>30.000/Month</strong>
+          </div>
+          <ul>
+            <li>Special workout tutorial</li>
+            <li>More XP boost</li>
+            <li>Premium avatar & badge</li>
+            <li>Exclusive challenge</li>
+            <li>Unlock all features</li>
+          </ul>
+          <button type="button">Buy now</button>
+        </article>
+      </section>
+    </section>
+
+    <section class="screen edit-profile-screen" data-screen="profile-edit">
+      <header class="edit-profile-head">
+        <button class="back-btn" data-go="profile" aria-label="Back"></button>
+        <h2>Edit Profile</h2>
+      </header>
+
+      <div class="edit-avatar-wrap">
+        <img class="edit-avatar-image" src="assets/profile-avatar-icon.png" alt="">
+        <button type="button" aria-label="Change profile photo"></button>
+      </div>
+
+      <section class="edit-info-section">
+        <h3>Personal Information</h3>
+        <div class="edit-info-list">
+          <button type="button" data-go="change-username"><span class="menu-icon user"></span><b>Username</b><em>Fabian</em><i>></i></button>
+          <button type="button" data-go="change-password"><span class="edit-icon lock"></span><b>Password</b><em>***********</em><i>></i></button>
+          <button type="button" data-go="change-email"><span class="edit-icon mail"></span><b>Email</b><em>fabiantutama@yahoo.com</em><i>></i></button>
+          <button type="button" data-go="change-bio"><span class="edit-icon pen"></span><b>Bio</b><em>Just a student trying to get healthier</em><i>></i></button>
+          <button type="button"><span class="edit-icon calendar"></span><b>Date of Birth</b><em>01/11/1999</em><i class="locked"></i></button>
+        </div>
+      </section>
+
+      <section class="edit-info-section fitness">
+        <h3>Fitness Information</h3>
+        <div class="edit-info-list">
+          <button type="button"><span class="edit-icon height"></span><b>Height</b><em>188 cm</em><i>></i></button>
+          <button type="button"><span class="edit-icon weight"></span><b>Weight</b><em>67 kg</em><i>></i></button>
+          <button type="button"><span class="edit-icon trophy"></span><b>Fitness Goal</b><em>Build Back</em><i>></i></button>
+        </div>
+      </section>
+
+      <nav class="bottom-nav"></nav>
+    </section>
+
+    <section class="screen change-email-screen" data-screen="change-email">
+      <header class="change-email-head">
+        <button class="back-btn" data-go="profile-edit" aria-label="Back"></button>
+        <h2>Change<br>Email</h2>
+      </header>
+      <form class="change-email-form">
+        <label>Enter New Email
+          <span class="change-email-field">
+            <input type="email" value="fabiankedua@yahoo.com">
+          </span>
+        </label>
+        <label>Enter Password
+          <span class="change-email-field password">
+            <input type="password" value="password123">
+            <button type="button" aria-label="Show password"></button>
+          </span>
+        </label>
+        <button type="button" data-go="change-email-code">Confirm</button>
+      </form>
+    </section>
+
+    <section class="screen change-email-screen" data-screen="change-email-code">
+      <header class="change-email-head">
+        <button class="back-btn" data-go="change-email" aria-label="Back"></button>
+        <h2>Change<br>Email</h2>
+      </header>
+      <form class="change-email-code-form">
+        <p>Verification code sent to your new email!</p>
+        <div class="change-email-code-panel">
+          <label>Enter your code</label>
+          <div class="change-email-otp">
+            <input value="1" aria-label="Code digit 1">
+            <input value="2" aria-label="Code digit 2">
+            <input value="3" aria-label="Code digit 3">
+            <input value="4" aria-label="Code digit 4">
+            <input value="5" aria-label="Code digit 5">
+          </div>
+        </div>
+        <button type="button" data-go="profile-edit">Continue</button>
+        <small>Didn’t get your code? <b>Resend</b></small>
+      </form>
+    </section>
+
+    <section class="screen change-username-screen" data-screen="change-username">
+      <header class="change-username-head">
+        <button class="back-btn" data-go="profile-edit" aria-label="Back"></button>
+        <h2>Change<br>Username</h2>
+      </header>
+      <form class="change-username-form">
+        <label>Enter New Username
+          <span class="change-username-field">
+            <input type="text" value="Fabian">
+            <small>6/20</small>
+          </span>
+        </label>
+        <button type="button" data-go="profile-edit">Confirm</button>
+      </form>
+    </section>
+
+    <section class="screen change-password-screen" data-screen="change-password">
+      <header class="change-password-head">
+        <button class="back-btn" data-go="profile-edit" aria-label="Back"></button>
+        <h2>Change<br>Password</h2>
+      </header>
+      <form class="change-password-form single">
+        <label>Enter Password
+          <span class="change-password-field">
+            <input type="password" value="password123">
+            <button type="button" aria-label="Show password"></button>
+          </span>
+        </label>
+        <button type="button" data-go="change-password-new">Confirm</button>
+      </form>
+    </section>
+
+    <section class="screen change-password-screen" data-screen="change-password-new">
+      <header class="change-password-head">
+        <button class="back-btn" data-go="change-password" aria-label="Back"></button>
+        <h2>Change<br>Password</h2>
+      </header>
+      <form class="change-password-form">
+        <label>Enter New Password
+          <span class="change-password-field">
+            <input type="password" value="password123">
+            <button type="button" aria-label="Show password"></button>
+          </span>
+        </label>
+        <label>Confirm New Password
+          <span class="change-password-field">
+            <input type="password" value="password123">
+            <button type="button" aria-label="Show password"></button>
+          </span>
+        </label>
+        <button type="button" data-go="profile-edit">Confirm</button>
+      </form>
+    </section>
+
+    <section class="screen change-bio-screen" data-screen="change-bio">
+      <header class="change-bio-head">
+        <button class="back-btn" data-go="profile-edit" aria-label="Back"></button>
+        <h2>Change Bio</h2>
+      </header>
+      <form class="change-bio-form">
+        <label>Update Your Bio
+          <span class="change-bio-field">
+            <textarea>Just a student trying to get healthier</textarea>
+            <small>38/200</small>
+          </span>
+        </label>
+        <button type="button" data-go="profile-edit">Confirm</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
